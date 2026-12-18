@@ -1,12 +1,11 @@
 import { APP_URL, smartTools } from '@/content/site';
-import { ProductScreen } from './ProductScreen';
 import { Icon, Reveal, SectionHead } from './ui';
 
 export function SmartTools() {
   return (
     <section className="section smart-tools">
       <div className="page">
-        <SectionHead eyebrow="Smart health tools" title="Helpful information, with clear limits." body="Use Symptom Checker and Drug Scan to explore information. They are not a diagnosis or a substitute for professional care." />
+        <SectionHead eyebrow="Smart health tools" title="Helpful information, with clear limits." body="Keep care notes separate from general health information. Vitals does not answer personal medical questions." />
         <div className="tool-grid">
           {smartTools.map((tool, index) => (
             <Reveal key={tool.title} delay={index * 100}>
@@ -15,7 +14,6 @@ export function SmartTools() {
                   <span className="tool-icon"><Icon name={tool.icon} size={24} /></span>
                   <div><h3>{tool.title}</h3><p>{tool.body}</p></div>
                 </div>
-                <ProductScreen src={tool.screenshot} alt={tool.alt} title={tool.title} ratio={tool.ratio} />
               </article>
             </Reveal>
           ))}
